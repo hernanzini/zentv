@@ -67,7 +67,7 @@ the app buttons, so the kernel reports `KEY_UNKNOWN` (scancode 240) and TCL's in
 | YouTube | `0x000c0057` | `BUTTON_3` (190) | a global key: Android sends it to launcherx's `GlobalKeyListener_Receiver`, no window sees it |
 | Apple TV | `0x000c0086` | 4160 | reaches the focused window, nothing opens |
 | TCL tv+ | `0x000c0150` | 4184 | TCL's `TclShortCutKeyManager` starts `tcl://com.tcl.tvplus`, which fails with TCL TV+ disabled |
-| Disney+ | `0x000c004d` | 4141 | still opens: TCL starts it itself (codes from the fifth unit) |
+| Disney+ | `0x000c004d` | 4141 | still opens: TCL starts it itself (codes from the sixth unit) |
 
 Input, Back, Home, the Assistant button and volume work as before. `dumpsys window policy` lists the global keys
 that go to launcherx on this build: `GUIDE`, `BUTTON_3`, `PROFILE_SWITCH`, `FEATURED_APP_1` and `MACRO_1`.
@@ -151,7 +151,8 @@ several reboots.
 - **Energy Modes > Increased ("Always connected") leaves Low Power Standby on.** `low_power_standby_enabled` stays
   1 and the firmware sets it back to 1 at every boot, so apps lose the network while the TV sleeps
   (`blocked=LOW_POWER_STANDBY` in `dumpsys netpolicy`). Only the system and the shell can write that setting.
-## Fifth unit: TCL 55Q77K with Google TV's home kept
+## Sixth unit: TCL 55Q77K with Google TV's home kept
+
 TCL 55Q77K, model "Smart TV Pro", product `G08_4K_US`, the same firmware `UTT2.250416.001 AU16`, on Wi-Fi with
 the TV speakers, remote `BT_RC923A_B1`, a Google account signed in. Set up on 14 November 2026 with
 `tools/disable.sh`: this list without AirPlay (kept by that owner) and with launcherx left enabled, plus Pluto TV
@@ -213,3 +214,34 @@ Read from `getevent -lt` and the `TIDD:` lines in `logcat`, as for the second un
   (`com.google.android.settings.usage.UsageDiagnosticsPreferenceProvider` in setupwraith), so with the wizard
   disabled OK on it opens nothing. Switch it off before applying the list, or enable setupwraith, change it, and
   apply the list again.
+
+## Seventh unit: TCL 75QM8K in Canada, no key helper
+
+TCL 75" QM8K, model "Smart TV Pro", device `G08`, product `G08_4K_US`, firmware `UTT2.250416.001 AU14` (as on
+the fifth unit), Android 14, on Wi-Fi, nothing in USB, audio through a soundbar. Set up on 11 November 2026 with
+`tools/disable.sh` in three batches, then launcherx and the setup wizard disabled for the reference launcher with
+`launcher/build-and-install.sh`. Seen 11 to 29 November 2026, in daily use with several reboots.
+
+- **What was applied:** this list less Disney+, Prime Video, Play Games and the three AirPlay packages (kept by
+  the owner). The Assistant and Chromecast were kept as the list already does. `com.tcl.repairguide`,
+  `com.hulu.livingroomplus`, `com.wbd.stream`, `com.google.android.videos` and
+  `com.google.android.youtube.tvunplugged` are not on this set; the Canadian streaming apps it had were the
+  owner's own installs and were left alone.
+- **Setup wizard and Wi-Fi:** as in "Notes for this set". The saved network belonged to setupwraith; forgetting it
+  and joining again in Settings was enough here (no stale network as on the third unit). The first
+  `launcher/build-and-install.sh` run, made before the wizard was disabled, stopped with Home on
+  `setupwraith/.RecoveryActivity` and put launcherx back; after the wizard was disabled, the second run made the
+  new launcher Home.
+- **Reboots:** the same disabled packages before and after the first reboot, and power-on lands on the new Home,
+  as on the third unit. In nearly three weeks nothing came back on by itself.
+- **The remote's buttons worked without a key helper.** With launcherx disabled and neither `INPUT_KEY_SERVICE`
+  nor `HOME_KEY_SERVICE` used, the app buttons, Input and Settings opened their targets on the real remote, on
+  the day and still on 29 November. This differs from the third unit (app buttons back only through the helper)
+  and the sixth (buttons did nothing until launcherx was enabled again). The apps behind the app buttons were all
+  left enabled here. Voice was not tried. Held volume was not checked: the soundbar's own remote does the volume.
+- **Cast from a phone worked** with launcherx disabled and nothing binding the Cast receiver, in normal use over
+  these weeks. `mediashell`'s freezer state (fourth unit) was not checked.
+- **Live TV and the HDMI inputs** still switch from the Input menu.
+- **Wireless debugging after a reboot:** as in the notes, it turns itself off. It also showed "IP address
+  unavailable" while the set was on Wi-Fi, until it was switched off and on again. Pairing with a code worked.
+- **Private DNS** (`dns.adguard-dns.com`) works on this set; YouTube and the other apps play with it on.
