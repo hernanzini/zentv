@@ -55,6 +55,8 @@ SHIPPED = {
     "android.permission.ACCESS_FINE_LOCATION",
     "android.permission.WRITE_SECURE_SETTINGS",
     "yandex.tv.permission.ACCESS_TV_SOURCE",
+    # Hisense's Launch Management lists only apps that request it (#3304); BootListing does nothing at boot.
+    "android.permission.RECEIVE_BOOT_COMPLETED",
     # ZenTV: INTERNET for its opt-in features, and the foreground service of the app at power-on (docs/zentv/AGENTS.md)
     INTERNET, "android.permission.FOREGROUND_SERVICE", "android.permission.FOREGROUND_SERVICE_SPECIAL_USE",
 }

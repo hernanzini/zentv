@@ -16,8 +16,8 @@ ZenTV: also translate `zen_strings.xml`, the strings of ZenTV's own features (`d
 2. A language may also need one of the other files `values/` carries. Add it only when `values/` has the
    same file, and only the names that file defines: `tests/test_translation_recipe_files.py` holds both.
    - `bools.xml`: `date_single_line` false when the language's weekday and month names do not fit on one
-     line (`values-de`, `values-es`, `values-b+es+419`, `values-ast`, `values-pt`, `values-ru`,
-     `values-uk` and `values-hu` set it), and `rtl_app_grid`/`rtl_menu_bar` true for a right-to-left language
+     line (`values-de`, `values-el`, `values-es`, `values-b+es+419`, `values-ast`, `values-pt`, `values-ru`,
+     `values-sl`, `values-uk` and `values-hu` set it), and `rtl_app_grid`/`rtl_menu_bar` true for a right-to-left language
      (`values-iw`).
    - `fonts.xml`: point `font_body`, `font_regular` and the other `font_*` at the system families when the
      bundled Outfit has no glyphs for the language's letters (`values-vi`, #833).
@@ -37,13 +37,13 @@ ZenTV: also translate `zen_strings.xml`, the strings of ZenTV's own features (`d
    needs its strings in every locale. The other direction counts too: a string you rename or delete in
    `launcher/app/src/main/res/values/strings.xml` has to be renamed or deleted in every locale along with
    it, because a name the default no longer has is read by nothing -
-   `tests/test_string_format_arguments.py` names it once per folder, so renaming one key reds all thirty
-   locales rather than one.
+   `tests/test_string_format_arguments.py` names it once per folder, so renaming one key reds every
+   locale folder whose file still carries the old name - one failure per folder, not one in total.
 6. Moving hard-coded text into resources is welcome; do not bundle unrelated build changes with it.
 7. Check the size gate before you push. A language's strings ship in the release APK, and that APK has to
-   stay under 589,824 B (576 KB): `launcher/app/build/outputs/apk/release/app-release.apk`, measured with
+   stay under 655,360 B (640 KB): `launcher/app/build/outputs/apk/release/app-release.apk`, measured with
    `stat -c %s` on Linux or `stat -f %z` on macOS, and checked by the "Launcher build and unit tests" job
-   on every pull request. `README.md` quotes the launcher at about 575 KB, so a full language can be the
+   on every pull request. `README.md` quotes the launcher at about 609 KB, so a full language can be the
    difference between green and a failed build. A language that does not fit is a maintainer decision, not
    something to land by dropping strings ([#1271](https://github.com/Gathin23/cleanyourtv/issues/1271)).
 8. Build the launcher, set the TV's language (Android 13+: `tools/tv.py 'cmd locale set-app-locales com.gathin.tvhome --locales <tag>'`)
